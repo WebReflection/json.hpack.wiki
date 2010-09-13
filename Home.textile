@@ -73,16 +73,14 @@ Compared to XML, we have completely removed the open/close redundant tag, plus w
 <strong>But</strong>, there is still something redundant here, and it is the fact that every single object in the list will have the <strong>same number or properties</strong>.
 We can then say that <strong>JSON property names are redundant</strong>.
 
-<h3>Why JSON.hpack can speed up our applications?</h3>
-The most common practice to serve documents, such XML, plain text or JSON, is the gz or deflate compressed output.
-Unfortunatly, even if every browser has a built in zlib module to decompress strings on requestes completed, JavaScript cannot use this feature to compress/decompress same strings.
-This limit is more mono-directional because thanks to JSON and gzipped outputs we can send to the client huge amount of data without compromising the bandwidth and, then, the response time.
-A big limit is to manipulate recieved data, and send back in "<em>one shot</em>" a consistent amount of data (the same received from server, why not).
-Thanks to JSON.hpack we can send from client to server up to 70% less characters than a normal JSON post request.
-The result is a fast interaction in both ways and even if JavaScript or the server will spend few milliseconds to pack or unpack long collections, the total amount of time between the sent action and the response, plus the total bandwidth used to both send and receive (think about mobile connections as well) will be less than ever.
-For these reason, the most important thing is to have many server-side implementation as possible, to at least unpack collections sent via client in order to understand that data and manipulate it on the server.
-The unpack operation is truly fast and simple while to send back data we can still use gzipped/deflated strings, specially because these compressor algorithms are both fast and bandwidth savers.
-As summary, without gzip the generated JSON.hpack output could dall down from 70Kb to 26Kb while via gzip the difference will not be that consistent (repeated JSON property names are well compressed).
+<h3>How can JSON.hpack speed up our applications?</h3>
+The most common practice to serve documents, such XML, plain text or JSON, is the gz or deflate compressed output. Unfortunately, even if every browser has a built in zlib module to decompress strings on requests completed, JavaScript cannot use this feature to compress/decompress same strings. This limit is more "<em>mono-directional</em>" because thanks to JSON and gzipped outputs we can send to the client huge amount of data without compromising both bandwidth and response time.
+A big limit is to manipulate received collection, and send back in "<em>one shot</em>" a consistent amount of data (the received collection itself, why not). Thanks to JSON.hpack we can send from client to server up to 70% less characters than a normal JSON post request.
+The result is a faster interaction in both ways and, even if JavaScript or the server will spend few milliseconds to pack or unpack long collections, the total elapsed time between the sent action and the response, plus the total bandwidth used to both send and receive (think about mobile connections as well) will be less than ever.
+For these reason, the most important thing is to have many server-side implementations as possible in order to be able to unpack collections sent via client or to understand that data and to manipulate it on the server without problems.
+The unpack operation is indeed truly fast and simple to implement as well.
+To send back data we can still use gzipped/deflated strings, specially because these compressor algorithms are both fast and bandwidth savers.
+As summary, without gzip the generated JSON.hpack output could fall down from 70Kb to 26Kb while via gzip the difference will not be that consistent (repeated JSON property names are well compressed).
 
 <h3>JSON.hpack compression level 0</h3>
 The main feature of JSON.hpack is to remove keys (property names) from the structure creating an header on index <strong>0</strong> with each property name. This header could be represented in this way:
