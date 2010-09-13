@@ -1,8 +1,8 @@
-h3.What is JSON.hpack?
+<b>What is JSON.hpack?</b>
 JSON.hpack is a lossless, cross language, performances focused, data set compressor.
 It is able to reduce up to 70% number of characters used to represent a generic homogeneous collection.
 
-h3.What is an Homogeneous Collection?
+<b>What is an Homogeneous Collection?</b>
 One of the most classic usage of JSON format is to reproduce a database query result and to send it back to the client.
 For example, lets say we have an employee table with 4 fields: name, age, gender, skilled.
 The classic representation of a query like
@@ -60,7 +60,7 @@ So its natural representation of above query result will be this:
 Compared to XML, we have completely removed the open/close redundant tag, plus we do not have to specify the value type, if we do not want to loose this information.
 *But*, there is still something redundant here, and it is the fact that every single object in the list will have the **same number or properties so properties names are redundant**.
 
-h3.JSON.hpack compression level 0
+<b>JSON.hpack compression level 0</b>
 The main feature of JSON.hpack is to remove keys (property names) from the structure creating an header on index *0* with each property name. This header could be represented in this way:
 <pre>
     ["name","age","gender","skilled"]
@@ -74,7 +74,7 @@ Above example is the compression level 0 of JSON.hpack so that the final result 
     [["name","age","gender","skilled"],["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]]
 </pre>
 
-h3.JSON.hpack compression level 1
+<b>JSON.hpack compression level 1</b>
 It is possible to reduce even more the size of the JSON string assuming that in a result sets there will be duplicated entries, like true/false, names, roles, addresses, cities, countries, etc etc ... ( numbers expluded )
 The compression level 1 then converts every value into an enum list, and put created enum indexes as values.
 To to this, the header list needs to contain the enum to evaluate just as next entry in the list itself.
@@ -88,5 +88,6 @@ As summary, JSON.hpack level one will produce this result:
 </pre>
 After the header at index 0, we will have only indexes or native numbers ("age" field) but as you can see, this procedure could generate a bigger JSON string, so let's move on.
 
-h3.JSON.hpack compression level 2
+<b>JSON.hpack compression level 2</b>
 If each object has a unique property value, as is in this case for both age, number, and name, string, the level 2 try to understand if the length of the enum in the header is worthy, where for worthy I mean that if the length of the entire collection is the same of the enum, every index as value will be just one more character to add to the final result. 
+(__to be continued__)
