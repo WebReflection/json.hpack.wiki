@@ -180,9 +180,9 @@ echo json_encode(json_hpack($collection, 3));
 </pre>
 
 <h3>About JSON.hpack for C&#35; (C Sharp)</h3>
-This file requires a reference to the <em>System.Web.Extensions</em> Assembly due to include the <em>System.Web.Script.Serialization</em> namespace.
-You can find the latest System.Web.Extensions assembly here: <a href="http://www.asp.net/ajax/downloads/">ASP.NET AJAX</a>
-
+<p>This file requires a reference to the <em>System.Web.Extensions</em> Assembly due to include the <em>System.Web.Script.Serialization</em> namespace.</p>
+<p>You can find the latest System.Web.Extensions assembly here: <a href="http://www.asp.net/ajax/downloads/">ASP.NET AJAX</a></p>
+<p>
 In this case the class is public static (except for a property which makes static declaration useless).
 In current version each object of the homogeneous collection is a <strong>Dctionary&lt;string,object&gt;</strong> so the homogeneous collection should be a <strong>List&lt;Dictionary&lt;string, object&gt;&gt;</strong>.
 These types are in my opinion the most suitable for JSON representation but I may be wrong so please do not hesitate to suggest me a better type.
@@ -197,7 +197,7 @@ if(Request["collection"] != null)
 Response.Write(json.Serialize(JSONH.pack(colelction, 3)));
 
 </pre>
-
+</p>
 <h3>About JSON.hpack for Other Languages</h3>
 I am planning to release a Python version as soon as possible and I am looking for help in order to create a Ruby, Java, Perl, and other commong server-side languages version, included a possible PHP extension in C to make JSON.hpack natively fast.
 Please contact me if you would like to add your favorite language version, thank you.
