@@ -138,9 +138,9 @@ In few words, hbest method should be used only during development to understand 
 <h3>JSON.hpack generic API</h3>
 Every method in JSON.hpack is public and static. These methods are:
 <ul>
-    <li><strong>hpack</strong>(Array[, Int[0-4]]):HArray, converts an homogeneous collection into an hpack valid collection</li>
-    <li><strong>hunpack</strong>(HArray):Array, converts an hpack valid collection into original homogenous collection. Please note that it does not matter which compression level we used to generate the HArray because the Array regeneration is compression independent (simple fast logic)</li>
-    <li><strong>hbest</strong>(Array):Int[0-4], returns the ideal compression level for specified homogeneous collection</li>
+    <li><strong>hpack( Array[, Int[0-4]] ):HArray</strong>, converts an homogeneous collection into an hpack valid collection</li>
+    <li><strong>hunpack( HArray ):Array</strong>, converts an hpack valid collection into original homogenous collection. Please note that it does not matter which compression level we used to generate the HArray because the Array regeneration is compression independent (simple fast logic)</li>
+    <li><strong>hbest( Array ):Int[0-4]</strong>, returns the ideal compression level for specified homogeneous collection</li>
 </ul>
 
 <h3>About JSON.hpack for JavaScript</h3>
