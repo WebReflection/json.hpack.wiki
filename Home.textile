@@ -21,26 +21,26 @@ The classic representation of a query like
 </pre>
 will generate in almost every language an array of objects, represented in this way via XML:
 <pre>
-    &lt;result&gt;
-        &lt;item&gt;
-            &lt;name type=&quot;string&quot;&gt;Andrea&lt;/name&gt;
-            &lt;age type=&quot;number&quot;&gt;31&lt;/age&gt;
-            &lt;gender type=&quot;enum&quot;&gt;Male&lt;/gender&gt;
-            &lt;skilled type=&quot;boolean&quot;&gt;true&lt;/skilled&gt;
-        &lt;/item&gt;
-        &lt;item&gt;
-            &lt;name type=&quot;string&quot;&gt;Eva&lt;/name&gt;
-            &lt;age type=&quot;number&quot;&gt;27&lt;/age&gt;
-            &lt;gender type=&quot;enum&quot;&gt;Female&lt;/gender&gt;
-            &lt;skilled type=&quot;boolean&quot;&gt;true&lt;/skilled&gt;
-        &lt;/item&gt;
-        &lt;item&gt;
-            &lt;name type=&quot;string&quot;&gt;Daniele&lt;/name&gt;
-            &lt;age type=&quot;number&quot;&gt;26&lt;/age&gt;
-            &lt;gender type=&quot;enum&quot;&gt;Male&lt;/gender&gt;
-            &lt;skilled type=&quot;boolean&quot;&gt;false&lt;/skilled&gt;
-        &lt;/item&gt;
-    &lt;/result&gt;
+    <result>
+        <item>
+            <name type=&quot;string&quot;>Andrea</name>
+            <age type=&quot;number&quot;>31</age>
+            <gender type=&quot;enum&quot;>Male</gender>
+            <skilled type=&quot;boolean&quot;>true</skilled>
+        </item>
+        <item>
+            <name type=&quot;string&quot;>Eva</name>
+            <age type=&quot;number&quot;>27</age>
+            <gender type=&quot;enum&quot;>Female</gender>
+            <skilled type=&quot;boolean&quot;>true</skilled>
+        </item>
+        <item>
+            <name type=&quot;string&quot;>Daniele</name>
+            <age type=&quot;number&quot;>26</age>
+            <gender type=&quot;enum&quot;>Male</gender>
+            <skilled type=&quot;boolean&quot;>false</skilled>
+        </item>
+    </result>
 </pre>
 As everybody knows
 <blockquote>
@@ -121,8 +121,8 @@ This means that level 3 will produce this output:
 </pre>
 The only worthy enum list is then the gender one, true and false in the list plus 0,0,1 as indexes are not worhty:
 <pre>
-    ["Male","Female",0,1,0] &lt; ["Male","Female","Male"] (23 characters against 24)
-    [true,false,0,0,1]      &gt; [true,true,false]        (18 characters against 17)
+    ["Male","Female",0,1,0] < ["Male","Female","Male"] (23 characters against 24)
+    [true,false,0,0,1]      > [true,true,false]        (18 characters against 17)
 </pre>
 
 <h3>JSON.hpack compression level 4 - best option</h3>
@@ -173,15 +173,15 @@ echo json_encode(json_hpack($collection, 3));
 <h3>About JSON.hpack for C&#35; (C Sharp)</h3>
 This file requires AJAX for ASP.NET due to include the <em>System.Web.Script.Serialization;</em> namespace.
 In this case the class is public static (except for a property which makes static declaration useless).
-In current version each object of the homogeneous collection is a <strong>Dctionary&lt;string,object&gt;</strong> so the homogeneous collection should be a <strong>List&lt;Dictionary&lt;string, object&gt;&gt;</strong>.
+In current version each object of the homogeneous collection is a <strong>Dctionary<string,object></strong> so the homogeneous collection should be a <strong>List<Dictionary<string, object>></strong>.
 These types are in my opinion the most suitable for JSON representation but I may be wrong so please do not hesitate to suggest me a better type.
 <pre>
 ...
 JavaScriptSerializer json = new JavaScriptSerializer();
 
 if(Request["colelction"] != null)
-    List&lt;Dictionary&lt;string, object&gt;&gt; collection =
-    json.Deserialize&lt;List&lt;Dictionary&lt;string, object&gt;&gt;&gt;(s);
+    List<Dictionary<string, object>> collection =
+    json.Deserialize<List<Dictionary<string, object>>>(s);
 
 Response.Write(json.Serialize(JSONH.pack(colelction, 3)));
 
