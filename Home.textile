@@ -13,47 +13,49 @@ will generate in almost every language an array of objects, represented in this 
 <pre>
     &lt;result&gt;
         &lt;item&gt;
-            &lt;name type="string"&gt;Andrea&lt;/name&gt;
-            &lt;age type="number"&gt;31&lt;/age&gt;
-            &lt;gender type="enum"&gt;Male&lt;/gender&gt;
-            &lt;skilled type="boolean"&gt;true&lt;/skilled&gt;
+            &lt;name type=&quot;string&quot;&gt;Andrea&lt;/name&gt;
+            &lt;age type=&quot;number&quot;&gt;31&lt;/age&gt;
+            &lt;gender type=&quot;enum&quot;&gt;Male&lt;/gender&gt;
+            &lt;skilled type=&quot;boolean&quot;&gt;true&lt;/skilled&gt;
         &lt;/item&gt;
         &lt;item&gt;
-            &lt;name type="string"&gt;Eva&lt;/name&gt;
-            &lt;age type="number"&gt;27&lt;/age&gt;
-            &lt;gender type="enum"&gt;Female&lt;/gender&gt;
-            &lt;skilled type="boolean"&gt;true&lt;/skilled&gt;
+            &lt;name type=&quot;string&quot;&gt;Eva&lt;/name&gt;
+            &lt;age type=&quot;number&quot;&gt;27&lt;/age&gt;
+            &lt;gender type=&quot;enum&quot;&gt;Female&lt;/gender&gt;
+            &lt;skilled type=&quot;boolean&quot;&gt;true&lt;/skilled&gt;
         &lt;/item&gt;
         &lt;item&gt;
-            &lt;name type="string"&gt;Daniele&lt;/name&gt;
-            &lt;age type="number"&gt;26&lt;/age&gt;
-            &lt;gender type="enum"&gt;Male&lt;/gender&gt;
-            &lt;skilled type="boolean"&gt;false&lt;/skilled&gt;
+            &lt;name type=&quot;string&quot;&gt;Daniele&lt;/name&gt;
+            &lt;age type=&quot;number&quot;&gt;26&lt;/age&gt;
+            &lt;gender type=&quot;enum&quot;&gt;Male&lt;/gender&gt;
+            &lt;skilled type=&quot;boolean&quot;&gt;false&lt;/skilled&gt;
         &lt;/item&gt;
     &lt;/result&gt;
 </pre>
-As everybody knows:
-bq.JSON is The Fat-Free Alternative to XML
+As everybody knows
+<blockquote>
+JSON is The Fat-Free Alternative to XML
+</blockquote>
 So its natural representation of above query result will be this:
 <pre>
     [
         {
-            "name":"Andrea",
-            "age":31,
-            "gender":"Male",
-            "skilled":true
+            &quot;name&quot;:&quot;Andrea&quot;,
+            &quot;age&quot;:31,
+            &quot;gender&quot;:&quot;Male&quot;,
+            &quot;skilled&quot;:true
         },
         {
-            "name":"Eva",
-            "age":27,
-            "gender":"Female",
-            "skilled":true
+            &quot;name&quot;:&quot;Eva&quot;,
+            &quot;age&quot;:27,
+            &quot;gender&quot;:&quot;Female&quot;,
+            &quot;skilled&quot;:true
         },
         {
-            "name":"Daniele",
-            "age":26,
-            "gender":"Male",
-            "skilled":false
+            &quot;name&quot;:&quot;Daniele&quot;,
+            &quot;age&quot;:26,
+            &quot;gender&quot;:&quot;Male&quot;,
+            &quot;skilled&quot;:false
         }
     ]
 </pre>
@@ -63,15 +65,15 @@ Compared to XML, we have completely removed the open/close redundant tag, plus w
 <b>JSON.hpack compression level 0</b>
 The main feature of JSON.hpack is to remove keys (property names) from the structure creating an header on index *0* with each property name. This header could be represented in this way:
 <pre>
-    ["name","age","gender","skilled"]
+    [&quot;name&quot;,&quot;age&quot;,&quot;gender&quot;,&quot;skilled&quot;]
 </pre>
 Respecting the header order, every other element in the collection will simply have the value, rather than the key plus its value:
 <pre>
-    ["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]
+    [&quot;Andrea&quot;,31,&quot;Male&quot;,true],[&quot;Eva&quot;,27,&quot;Female&quot;,true],[&quot;Daniele&quot;,26,&quot;Male&quot;,false]
 </pre>
 Above example is the compression level 0 of JSON.hpack so that the final result will be:
 <pre>
-    [["name","age","gender","skilled"],["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]]
+    [[&quot;name&quot;,&quot;age&quot;,&quot;gender&quot;,&quot;skilled&quot;],[&quot;Andrea&quot;,31,&quot;Male&quot;,true],[&quot;Eva&quot;,27,&quot;Female&quot;,true],[&quot;Daniele&quot;,26,&quot;Male&quot;,false]]
 </pre>
 
 <b>JSON.hpack compression level 1</b>
@@ -79,14 +81,14 @@ It is possible to reduce even more the size of the JSON string assuming that in 
 The compression level 1 then converts every value into an enum list, and put created enum indexes as values.
 To to this, the header list needs to contain the enum to evaluate just as next entry in the list itself.
 <pre>
-    ["name",["Andrea","Eva","Daniele"],"age","gender",["Male","Female"],"skilled",[true,false]]
+    [&quot;name&quot;,[&quot;Andrea&quot;,&quot;Eva&quot;,&quot;Daniele&quot;],&quot;age&quot;,&quot;gender&quot;,[&quot;Male&quot;,&quot;Female&quot;],&quot;skilled&quot;,[true,false]]
 </pre>
 The reason numbers are excluded from this operation is that in my opinion it did not make that much sense to swap numbers (values) for numbers (indexes) so if you think I am wrong, let's discuss about it :-)
 As summary, JSON.hpack level one will produce this result:
 <pre>
-    [["name",["Andrea","Eva","Daniele"],"age","gender",["Male","Female"],"skilled",[true,false]],[0,31,0,0],[1,27,1,0],[2,26,0,1]]
+    [[&quot;name&quot;,[&quot;Andrea&quot;,&quot;Eva&quot;,&quot;Daniele&quot;],&quot;age&quot;,&quot;gender&quot;,[&quot;Male&quot;,&quot;Female&quot;],&quot;skilled&quot;,[true,false]],[0,31,0,0],[1,27,1,0],[2,26,0,1]]
 </pre>
-After the header at index 0, we will have only indexes or native numbers ("age" field) but as you can see, this procedure could generate a bigger JSON string, so let's move on.
+After the header at index 0, we will have only indexes or native numbers (&quot;age&quot; field) but as you can see, this procedure could generate a bigger JSON string, so let's move on.
 
 <b>JSON.hpack compression level 2</b>
 If each object has a unique property value, as is in this case for both age, number, and name, string, the level 2 try to understand if the length of the enum in the header is worthy, where for worthy I mean that if the length of the entire collection is the same of the enum, every index as value will be just one more character to add to the final result. 
