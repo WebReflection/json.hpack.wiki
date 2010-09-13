@@ -180,7 +180,9 @@ echo json_encode(json_hpack($collection, 3));
 </pre>
 
 <h3>About JSON.hpack for C&#35; (C Sharp)</h3>
-This file requires AJAX for ASP.NET due to include the <em>System.Web.Script.Serialization;</em> namespace.
+This file requires a reference to the <em>System.Web.Extensions</em> Assembly due to include the <em>System.Web.Script.Serialization</em> namespace.
+You can find the latest System.Web.Extensions assembly here: <a href="http://www.asp.net/ajax/downloads/">ASP.NET AJAX</a>
+
 In this case the class is public static (except for a property which makes static declaration useless).
 In current version each object of the homogeneous collection is a <strong>Dctionary&lt;string,object&gt;</strong> so the homogeneous collection should be a <strong>List&lt;Dictionary&lt;string, object&gt;&gt;</strong>.
 These types are in my opinion the most suitable for JSON representation but I may be wrong so please do not hesitate to suggest me a better type.
