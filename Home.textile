@@ -92,4 +92,6 @@ After the header at index 0, we will have only indexes or native numbers (&quot;
 
 <b>JSON.hpack compression level 2</b>
 If each object has a unique property value, as is in this case for both age, number, and name, string, the level 2 try to understand if the length of the enum in the header is worthy, where for worthy I mean that if the length of the entire collection is the same of the enum, every index as value will be just one more character to add to the final result. 
-(__to be continued__)
+<pre>
+    [[&quot;name&quot;,&quot;age&quot;,&quot;gender&quot;,[&quot;Male&quot;,&quot;Female&quot;],&quot;skilled&quot;,[true,false]],[&quot;Andrea&quot;,31,0,0],[&quot;Eva&quot;,27,1,0],[&quot;Daniele&quot;,26,0,1]]
+</pre>
