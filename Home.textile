@@ -11,26 +11,26 @@ The classic representation of a query like
 </pre>
 will generate in almost every language an array of objects, represented in this way via XML:
 <pre>
-    <result>
-        <item>
-            <name type="string">Andrea</name>
-            <age type="number">31</age>
-            <gender type="enum">Male</gender>
-            <skilled type="boolean">true</skilled>
-        </item>
-        <item>
-            <name type="string">Eva</name>
-            <age type="number">27</age>
-            <gender type="enum">Female</gender>
-            <skilled type="boolean">true</skilled>
-        </item>
-        <item>
-            <name type="string">Daniele</name>
-            <age type="number">26</age>
-            <gender type="enum">Male</gender>
-            <skilled type="boolean">false</skilled>
-        </item>
-    </result>
+    &lt;result&gt;
+        &lt;item&gt;
+            &lt;name type="string"&gt;Andrea&lt;/name&gt;
+            &lt;age type="number"&gt;31&lt;/age&gt;
+            &lt;gender type="enum"&gt;Male&lt;/gender&gt;
+            &lt;skilled type="boolean"&gt;true&lt;/skilled&gt;
+        &lt;/item&gt;
+        &lt;item&gt;
+            &lt;name type="string"&gt;Eva&lt;/name&gt;
+            &lt;age type="number"&gt;27&lt;/age&gt;
+            &lt;gender type="enum"&gt;Female&lt;/gender&gt;
+            &lt;skilled type="boolean"&gt;true&lt;/skilled&gt;
+        &lt;/item&gt;
+        &lt;item&gt;
+            &lt;name type="string"&gt;Daniele&lt;/name&gt;
+            &lt;age type="number"&gt;26&lt;/age&gt;
+            &lt;gender type="enum"&gt;Male&lt;/gender&gt;
+            &lt;skilled type="boolean"&gt;false&lt;/skilled&gt;
+        &lt;/item&gt;
+    &lt;/result&gt;
 </pre>
 As everybody knows:
 bq.JSON is The Fat-Free Alternative to XML
