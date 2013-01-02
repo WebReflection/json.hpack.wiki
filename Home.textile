@@ -6,69 +6,77 @@ It is able to reduce up to 70% number of characters used to represent a generic 
 One of the most classic usage of JSON format is to reproduce a database query result and to send it back to the client.
 For example, lets say we have an employee table with 4 fields: name, age, gender, skilled.
 The classic representation of a query like
-<pre>
-    SELECT * FROM db_company.employee
 
-    ------------------------------------
-    | name    | age | gender | skilled |
-    ------------------------------------
-    | Andrea  | 31  | Male   | true    |
-    ------------------------------------
-    | Eva     | 27  | Female | true    |
-    ------------------------------------
-    | Daniele | 26  | Male   | false   |
-    ------------------------------------
-</pre>
-will generate in almost every language an array of objects, represented in this way via XML:
 <pre>
-    <result>
-        <item>
-            <name type="string">Andrea</name>
-            <age type="number">31</age>
-            <gender type="enum">Male</gender>
-            <skilled type="boolean">true</skilled>
-        </item>
-        <item>
-            <name type="string">Eva</name>
-            <age type="number">27</age>
-            <gender type="enum">Female</gender>
-            <skilled type="boolean">true</skilled>
-        </item>
-        <item>
-            <name type="string">Daniele</name>
-            <age type="number">26</age>
-            <gender type="enum">Male</gender>
-            <skilled type="boolean">false</skilled>
-        </item>
-    </result>
+SELECT * FROM db_company.employee
+
+------------------------------------
+| name    | age | gender | skilled |
+------------------------------------
+| Andrea  | 31  | Male   | true    |
+------------------------------------
+| Eva     | 27  | Female | true    |
+------------------------------------
+| Daniele | 26  | Male   | false   |
+------------------------------------
 </pre>
+
+will generate in almost every language an array of objects, represented in this way via XML:
+
+<pre>
+<result>
+    <item>
+        <name type="string">Andrea</name>
+        <age type="number">31</age>
+        <gender type="enum">Male</gender>
+        <skilled type="boolean">true</skilled>
+    </item>
+    <item>
+        <name type="string">Eva</name>
+        <age type="number">27</age>
+        <gender type="enum">Female</gender>
+        <skilled type="boolean">true</skilled>
+    </item>
+    <item>
+        <name type="string">Daniele</name>
+        <age type="number">26</age>
+        <gender type="enum">Male</gender>
+        <skilled type="boolean">false</skilled>
+    </item>
+</result>
+</pre>
+
 As everybody knows
+
 <blockquote>
 JSON is The Fat-Free Alternative to XML
 </blockquote>
+
 So its natural representation of above query result will be this:
+
 <pre>
-    [
-        {
-            "name":"Andrea",
-            "age":31,
-            "gender":"Male",
-            "skilled":true
-        },
-        {
-            "name":"Eva",
-            "age":27,
-            "gender":"Female",
-            "skilled":true
-        },
-        {
-            "name":"Daniele",
-            "age":26,
-            "gender":"Male",
-            "skilled":false
-        }
-    ]
+[
+    {
+        "name":"Andrea",
+        "age":31,
+        "gender":"Male",
+        "skilled":true
+    },
+    {
+        "name":"Eva",
+        "age":27,
+        "gender":"Female",
+        "skilled":true
+    },
+    {
+        "name":"Daniele",
+        "age":26,
+        "gender":"Male",
+        "skilled":false
+    }
+]
 </pre>
+
 Compared to XML, we have completely removed the open/close redundant tag, plus we do not have to specify the value type, if we do not want to loose this information.
 <strong>But</strong>, there is still something redundant here, and it is the fact that every single object in the list will have the <strong>same number or properties</strong>.
 We can then say that <strong>JSON property names are redundant</strong>.
