@@ -92,39 +92,51 @@ As summary, without gzip the generated JSON.hpack output could fall down from 70
 
 <h3>JSON.hpack compression level 0</h3>
 The main feature of JSON.hpack is to remove keys (property names) from the structure creating an header on index <strong>0</strong> with each property name. This header could be represented in this way:
+
 <pre>
-    ["name","age","gender","skilled"]
+["name","age","gender","skilled"]
 </pre>
+
 Respecting the header order, every other element in the collection will simply have the value, rather than the key plus its value:
+
 <pre>
-    ["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]
+["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]
 </pre>
+
 Above example is the compression level 0 of JSON.hpack so that the final result will be:
+
 <pre>
-    [["name","age","gender","skilled"],["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]]
+[["name","age","gender","skilled"],["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]]
 </pre>
+
 
 <h3>JSON.hpack compression level 1</h3>
 It is possible to reduce even more the size of the JSON string assuming that in a result sets there will be duplicated entries, like true/false, names, roles, addresses, cities, countries, etc etc ... ( numbers expluded )
 The compression level 1 then converts every value into an enum list, and put created enum indexes as values.
 To to this, the header list needs to contain the enum to evaluate just as next entry in the list itself.
+
 <pre>
-    ["name",["Andrea","Eva","Daniele"],"age","gender",["Male","Female"],"skilled",[true,false]]
+["name",["Andrea","Eva","Daniele"],"age","gender",["Male","Female"],"skilled",[true,false]]
 </pre>
+
 The reason numbers are excluded from this operation is that in my opinion it did not make that much sense to swap numbers (values) for numbers (indexes) so if you think I am wrong, let's discuss about it :-)
 As summary, JSON.hpack level one will produce this result:
+
 <pre>
-    [["name",["Andrea","Eva","Daniele"],"age","gender",["Male","Female"],"skilled",[true,false]],[0,31,0,0],[1,27,1,0],[2,26,0,1]]
+[["name",["Andrea","Eva","Daniele"],"age","gender",["Male","Female"],"skilled",[true,false]],[0,31,0,0],[1,27,1,0],[2,26,0,1]]
 </pre>
+
 After the header at index 0, we will have only indexes or native numbers ("age" field) but as you can see, this procedure could generate a bigger JSON string, so let's move on.
 
 <h3>JSON.hpack compression level 2</h3>
 If each object has a unique property value, as is in this case for both age, number, and name, string, the level 2 try to understand if the created enum list in the header is worthy.
 For worthy I mean that if the length of the entire collection is the same of the enum, every index as value will be just one more characters to add to the final result.
 Accordingly, the level 2 will generate a different header, preserving two worthy enum lists but removing the name one.
+
 <pre>
-    [["name","age","gender",["Male","Female"],"skilled",[true,false]],["Andrea",31,0,0],["Eva",27,1,0],["Daniele",26,0,1]]
+[["name","age","gender",["Male","Female"],"skilled",[true,false]],["Andrea",31,0,0],["Eva",27,1,0],["Daniele",26,0,1]]
 </pre>
+
 Due to the poor, performanced focused, redundancy check, level 2 is still fast but results could not be that good/different from level 0 or 1.
 
 <h3>JSON.hpack compression level 3</h3>
@@ -133,22 +145,27 @@ Level 3 avoid level 2 checks and perform directly an expensive optimization comp
 This kind of check is performed for every <em>column</em>, except for numeric one, if any.
 The limit of this compression level is that length check is performed for each column but not for the full collection.
 This means that level 3 will produce this output:
+
 <pre>
-    [["name","age","gender",["Male","Female"],"skilled"],["Andrea",31,0,true],["Eva",27,1,true],["Daniele",26,0,false]]
+[["name","age","gender",["Male","Female"],"skilled"],["Andrea",31,0,true],["Eva",27,1,true],["Daniele",26,0,false]]
 </pre>
-The only worthy enum list is then the gender one, true and false in the list plus 0,0,1 as indexes are not worhty:
+
+The only worthy enum list is then the gender one, true and false in the list plus 0,0,1 as indexes are not worthy:
+
 <pre>
-    ["Male","Female",0,1,0] < ["Male","Female","Male"] (23 characters against 24)
-    [true,false,0,0,1]      > [true,true,false]        (18 characters against 17)
+["Male","Female",0,1,0] < ["Male","Female","Male"] (23 characters against 24)
+[true,false,0,0,1]      > [true,true,false]        (18 characters against 17)
 </pre>
 
 <h3>JSON.hpack compression level 4 - best option</h3>
 This level does not perform anything but all compressions, returning the best option between level 0, 1, 2, and 3.
 For example, with used example collection the best option is the level 0 so level 4 will return:
+
 <pre>
-    [["name","age","gender","skilled"],["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]]
+[["name","age","gender","skilled"],["Andrea",31,"Male",true],["Eva",27,"Female",true],["Daniele",26,"Male",false]]
 </pre>
-This level is based on public method hbest(homogeneousCollection); which returns the best level to use.
+
+This level is based on public method <code>hbest(homogeneousCollection);</code> which returns the best level to use.
 The important thing to remember is that once we know which level is the best one for a specific collection, we can assume that level will be worthy for every kind of result based on that list.
 In few words, hbest method should be used only during development to understand which level is the best one while for production we can simply specify manually that option.
 
@@ -163,6 +180,7 @@ Every method in JSON.hpack is public and static. These methods are:
 <h3>About JSON.hpack for JavaScript</h3>
 If the global JSON is present, the JavaScript version will simply add public methods as described before. If JSON object is not present, this file will create an empty object with API methods.
 This means that in any case JSON.hpack is compatible with native JSON, if present, or with famous <a href="http://www.json.org/json2.js">Douglas Crockford JSON Object</a>.
+
 <pre>
 var obj = JSON.hunpack(eval("(" + xhrGet.responseText + ")");
 obj[1].name = "Madonna";
@@ -175,6 +193,7 @@ xhrPut.send("collection=" + encodeURIComponent(
 Rather than a class or a public object, the PHP version respects its language nature, adding 4 functions in the global scope:
 json_hpack, json_hunpack, json_hbest, and a "<em>private use only</em>" json_hunpack_createRow.
 Please note that current PHP version works only with database fetched objects, rather than associative arrays.
+
 <pre>
 ...
 if(isset($_POST['collection']))
@@ -194,6 +213,7 @@ echo json_encode(json_hpack($collection, 3));
 In this case the class is public static (except for a property which makes static declaration useless).
 In current version each object of the homogeneous collection is a <strong>Dictionary&lt;string,object&gt;</strong> so the homogeneous collection should be a <strong>List&lt;Dictionary&lt;string, object&gt;&gt;</strong>.
 These types are in my opinion the most suitable for JSON representation but I may be wrong so please do not hesitate to suggest me a better type.
+
 <pre>
 ...
 JavaScriptSerializer json = new JavaScriptSerializer();
@@ -205,7 +225,9 @@ if(Request["collection"] != null)
 Response.Write(json.Serialize(JSONH.pack(colelction, 3)));
 
 </pre>
+
 </p>
+
 <h3>About JSON.hpack for Other Languages</h3>
 I am planning to release a Python version as soon as possible and I am looking for help in order to create a Ruby, Java, Perl, and other commong server-side languages version, included a possible PHP extension in C to make JSON.hpack natively fast.
 Please contact me if you would like to add your favorite language version, thank you.
